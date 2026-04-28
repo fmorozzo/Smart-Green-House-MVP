@@ -1,0 +1,11 @@
+# PlatformIO build artifacts
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Secrets (real values live here, never commit)
+src/secrets.h
