@@ -153,6 +153,66 @@ cd web
 npm run build
 ```
 
+## Delivery flow (Local -> GitHub -> Vercel)
+
+Use this as the standard process each time you ship dashboard changes.
+
+### 1) Work locally
+
+```bash
+cd web
+npm run dev
+```
+
+Make and test your changes in the browser (`http://localhost:5173`).
+
+### 2) Validate before push
+
+```bash
+cd web
+npm run lint
+npm run build
+```
+
+- `npm run lint` checks code quality
+- `npm run build` creates the production bundle in `web/dist`
+
+### 3) Push to GitHub
+
+From repo root:
+
+```bash
+git add .
+git commit -m "Describe your change"
+git push
+```
+
+GitHub is your source of truth and release history.
+
+### 4) Auto-deploy on Vercel
+
+If Vercel is connected to the repo:
+
+- every push to `main` triggers a Production deploy
+- every push to other branches can create a Preview deploy
+
+Vercel should be configured with:
+
+- Root Directory: `web`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Env vars:
+  - `VITE_SUPABASE_URL`
+  - `VITE_SUPABASE_ANON_KEY`
+
+### 5) Verify after deploy
+
+- open the Vercel URL
+- confirm dashboard loads device cards
+- confirm new ESP32 measurements appear in the UI
+
+If the app deploys but shows no data, first check Vercel environment variables.
+
 ## Roadmap
 
 - [x] Read capacitive moisture sensor

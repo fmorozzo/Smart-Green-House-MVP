@@ -59,3 +59,18 @@ export async function fetchDashboardData(): Promise<DeviceOverview[]> {
     latestWateringEvent: latestWateringByDevice.get(device.id) ?? null,
   }))
 }
+
+export async function fetchMoistureHistory(deviceId: string, limit = 120): Promise<Measurement[]> {
+  const { data, error } = await supabase
+    .from('measurements')
+    .select('*')
+    .eq('device_id', deviceId)
+    .order('created_at', { ascending: true })
+    .limit(limit)
+
+  if (error) {
+    throw error
+  }
+
+  return (data ?? []) as Measurement[]
+}
